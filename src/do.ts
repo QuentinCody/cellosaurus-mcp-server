@@ -21,9 +21,10 @@ import type { SchemaHints } from "@bio-mcp/shared/staging/schema-inference";
  * and let each array keep its own key-derived table name (never lose data).
  *
  * Index hints are restricted to columns actually present in the sampled row:
- * callers can trim any field via `fields=`/`fld=`, and the engine emits
- * `CREATE INDEX` for hint columns unconditionally (an index on a missing column
- * would abort the staging transaction).
+ * callers can trim any field via `fields=`/`fld=` (e.g. `fields="dr"` returns
+ * parent rows carrying only a nested `xref-list` array and zero scalar
+ * columns; `@bio-mcp/shared` materializes `cell_lines` via `DEFAULT VALUES` on
+ * `_rowid` and links every extracted child row via `parent_id`).
  */
 export class CellosaurusDataDO extends RestStagingDO {
     protected getTabularData(data: unknown): unknown {
